@@ -9,7 +9,8 @@ app.use(cors());
 app.use(express.json());
 
 const client = new MongoClient(process.env.MONGO_URI);
-
+console.log("MONGO_URI exists:", !!process.env.MONGO_URI);
+console.log("API_KEY exists:", !!process.env.API_KEY);
 async function start() {
   try {
     await client.connect();
@@ -41,9 +42,11 @@ async function start() {
       res.send("DiagnoX Truck API Running 🚚");
     });
 
-    app.listen(process.env.PORT, () => {
-      console.log(`🚀 Server running on port ${process.env.PORT}`);
-    });
+   const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
 
   } catch (err) {
     console.error(err);
